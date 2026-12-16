@@ -8,7 +8,7 @@
 # corruption-prone arm64-emulated network never has to fetch a wheel —
 # cuts the build from ~35 min (often failing on hash mismatches) to ~3 min.
 
-FROM --platform=linux/arm64 python:3.11-slim
+FROM --platform=linux/arm64 python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
