@@ -7,7 +7,7 @@ httpx>=0.27
 # 12.2.x is the latest available at build time and covers the CVE cluster
 # tracked as PYSEC-2026-3493..3496 + earlier; bump the lower bound when
 # a newer minor lands on PyPI.
-Pillow>=12.2.0
+Pillow>=13.0.0
 # Transitive pins for known-vulnerable versions surfaced by OSV. Both
 # come in via strands-agents / bedrock-agentcore.
 idna>=3.15
