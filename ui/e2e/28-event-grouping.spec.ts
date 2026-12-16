@@ -25,7 +25,7 @@ test.describe("Multi-clip event grouping", () => {
       "What multi-clip events are in this knowledge base?",
       { delay: 5 },
     );
-    const submit = signedInPage.locator('button.btn-cue').first();
+    const submit = signedInPage.locator('button[aria-label="ask →"]').first();
     await expect(submit).toBeEnabled({ timeout: 15_000 });
     await submit.click();
 

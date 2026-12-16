@@ -13,7 +13,7 @@ test.describe("Agent tab: + new session", () => {
     const textarea = signedInPage.locator("textarea").first();
     await textarea.click();
     await textarea.pressSequentially("In one sentence: what is in this knowledge base?", { delay: 5 });
-    const submit = signedInPage.locator("button.btn-cue").first();
+    const submit = signedInPage.locator('button[aria-label="ask →"]').first();
     await expect(submit).toBeEnabled({ timeout: 10_000 });
     await submit.click();
 

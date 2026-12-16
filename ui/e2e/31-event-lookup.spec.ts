@@ -23,7 +23,7 @@ test.describe("Single-event lookup", () => {
       "Call list_kb_events to see what events exist, then call lookup_event on the first one to fetch its full record.",
       { delay: 5 },
     );
-    const submit = signedInPage.locator('button.btn-cue').first();
+    const submit = signedInPage.locator('button[aria-label="ask →"]').first();
     await expect(submit).toBeEnabled({ timeout: 15_000 });
     await submit.click();
 

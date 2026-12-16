@@ -26,7 +26,7 @@ test.describe("Retrieval routing", () => {
     const ta = signedInPage.locator('textarea').first();
     await ta.click();
     await ta.pressSequentially("Which clips have spoken dialogue about the antagonist?", { delay: 5 });
-    const submit = signedInPage.locator('button.btn-cue').first();
+    const submit = signedInPage.locator('button[aria-label="ask →"]').first();
     await expect(submit).toBeEnabled({ timeout: 15_000 });
     await submit.click();
 

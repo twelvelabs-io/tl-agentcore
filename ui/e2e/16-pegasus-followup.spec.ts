@@ -25,7 +25,7 @@ test.describe("Per-clip analysis tool", () => {
       "Pick one clip from the knowledge base and describe what is happening visually in the frames — camera angles, subject motion, lighting.",
       { delay: 5 },
     );
-    const submit = signedInPage.locator('button.btn-cue').first();
+    const submit = signedInPage.locator('button[aria-label="ask →"]').first();
     await expect(submit).toBeEnabled({ timeout: 15_000 });
     await submit.click();
 
