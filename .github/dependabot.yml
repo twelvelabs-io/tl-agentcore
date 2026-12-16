@@ -1,5 +1,8 @@
 # Scheduled version updates. Security updates are raised separately by
 # GitHub as soon as an advisory lands; this keeps the rest from going stale.
+#
+# Every ecosystem is grouped so a run opens at most one pull request per
+# group instead of one per dependency.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -7,28 +10,55 @@ updates:
       - /ui
       - /lambda/*
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 2
     groups:
       npm:
         patterns: ["*"]
         update-types: [minor, patch]
+      npm-major:
+        patterns: ["*"]
+        update-types: [major]
 
   - package-ecosystem: pip
     directory: /agent
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      pip:
+        patterns: ["*"]
 
   - package-ecosystem: terraform
     directory: /infra
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      terraform:
+        patterns: ["*"]
 
   - package-ecosystem: docker
     directory: /agent
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      docker:
+        patterns: ["*"]
+    ignore:
+      # Moving the agent to a new Python line is a deliberate change,
+      # not a routine bump; only take patch releases of the base image.
+      - dependency-name: python
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      github-actions:
+        patterns: ["*"]
