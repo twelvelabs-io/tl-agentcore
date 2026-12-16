@@ -42,7 +42,7 @@ test.describe("Agent tab", () => {
     await textarea.pressSequentially("Summarize what's in this knowledge base in one sentence.", { delay: 5 });
 
     // Send button enables once draft + ks are both present.
-    const submit = signedInPage.locator('button.btn-cue').first();
+    const submit = signedInPage.locator('button[aria-label="ask →"]').first();
     await expect(submit).toBeEnabled({ timeout: 15_000 });
     await submit.click();
 

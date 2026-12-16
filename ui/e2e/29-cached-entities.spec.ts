@@ -27,7 +27,7 @@ test.describe("kb_cache entity graph", () => {
       "What named entities (people, objects, characters) are tracked across this knowledge base?",
       { delay: 5 },
     );
-    const submit = signedInPage.locator('button.btn-cue').first();
+    const submit = signedInPage.locator('button[aria-label="ask →"]').first();
     await expect(submit).toBeEnabled({ timeout: 15_000 });
     await submit.click();
 

@@ -98,7 +98,7 @@ test.describe("History drawer paths", () => {
     const askArea = signedInPage.locator("textarea").first();
     await askArea.click();
     await askArea.pressSequentially("Summarize this knowledge base in one sentence.", { delay: 5 });
-    const submit = signedInPage.locator("button.btn-cue").first();
+    const submit = signedInPage.locator('button[aria-label="ask →"]').first();
     await expect(submit).toBeEnabled({ timeout: 10_000 });
     await submit.click();
     // Wait for response to land so the entry is persisted.

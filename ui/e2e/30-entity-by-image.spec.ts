@@ -24,7 +24,7 @@ test.describe("AWS-native Re-ID-style image search", () => {
       `Use find_by_image with reference_url='${REFERENCE_URL}' to find visually-similar clips in this KB.`,
       { delay: 3 },
     );
-    const submit = signedInPage.locator('button.btn-cue').first();
+    const submit = signedInPage.locator('button[aria-label="ask →"]').first();
     await expect(submit).toBeEnabled({ timeout: 15_000 });
     await submit.click();
 
