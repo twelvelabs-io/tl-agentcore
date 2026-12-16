@@ -44,7 +44,7 @@ resource "aws_iam_role_policy" "presign_upload" {
 resource "aws_lambda_function" "presign_upload" {
   function_name    = "${local.fqname}-presign-upload"
   role             = aws_iam_role.presign_upload.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.presign_upload.output_path
   source_code_hash = data.archive_file.presign_upload.output_base64sha256
@@ -189,7 +189,7 @@ resource "aws_iam_role_policy" "embed_clip_start" {
 resource "aws_lambda_function" "embed_clip_start" {
   function_name    = "${local.fqname}-embed-start"
   role             = aws_iam_role.embed_clip_start.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.embed_clip_start.output_path
   source_code_hash = data.archive_file.embed_clip_start.output_base64sha256
@@ -288,7 +288,7 @@ resource "aws_iam_role_policy" "embed_clip_finalize" {
 resource "aws_lambda_function" "embed_clip_finalize" {
   function_name    = "${local.fqname}-embed-finalize"
   role             = aws_iam_role.embed_clip_finalize.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.embed_clip_finalize.output_path
   source_code_hash = data.archive_file.embed_clip_finalize.output_base64sha256

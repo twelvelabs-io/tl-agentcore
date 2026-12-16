@@ -61,7 +61,7 @@ resource "aws_iam_role_policy" "kb_admin" {
 resource "aws_lambda_function" "kb_admin" {
   function_name    = "${local.fqname}-kb-admin"
   role             = aws_iam_role.kb_admin.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.kb_admin.output_path
   source_code_hash = data.archive_file.kb_admin.output_base64sha256

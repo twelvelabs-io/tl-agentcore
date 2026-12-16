@@ -68,7 +68,7 @@ resource "aws_iam_role_policy" "index_faces" {
 resource "aws_lambda_function" "index_faces" {
   function_name    = "${local.fqname}-index-faces"
   role             = aws_iam_role.index_faces.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.index_faces.output_path
   source_code_hash = data.archive_file.index_faces.output_base64sha256

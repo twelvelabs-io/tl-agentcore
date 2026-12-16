@@ -50,7 +50,7 @@ resource "aws_iam_role_policy" "hls_finalize" {
 resource "aws_lambda_function" "hls_finalize" {
   function_name    = "${local.fqname}-hls-finalize"
   role             = aws_iam_role.hls_finalize.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.hls_finalize.output_path
   source_code_hash = data.archive_file.hls_finalize.output_base64sha256

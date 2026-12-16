@@ -65,7 +65,7 @@ resource "aws_iam_role_policy" "stitch" {
 resource "aws_lambda_function" "stitch" {
   function_name    = "${local.fqname}-stitch"
   role             = aws_iam_role.stitch.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.stitch.output_path
   source_code_hash = data.archive_file.stitch.output_base64sha256

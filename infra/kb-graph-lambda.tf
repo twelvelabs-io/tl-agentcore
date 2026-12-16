@@ -65,7 +65,7 @@ resource "aws_iam_role_policy" "kb_graph" {
 resource "aws_lambda_function" "kb_graph" {
   function_name    = "${local.fqname}-kb-graph"
   role             = aws_iam_role.kb_graph.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.kb_graph.output_path
   source_code_hash = data.archive_file.kb_graph.output_base64sha256

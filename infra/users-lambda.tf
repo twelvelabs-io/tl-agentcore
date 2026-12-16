@@ -53,7 +53,7 @@ resource "aws_iam_role_policy" "users" {
 resource "aws_lambda_function" "users" {
   function_name    = "${local.fqname}-users"
   role             = aws_iam_role.users.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.users.output_path
   source_code_hash = data.archive_file.users.output_base64sha256

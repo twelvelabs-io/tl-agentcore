@@ -58,7 +58,7 @@ resource "aws_iam_role_policy" "enrich_transcribe_start" {
 resource "aws_lambda_function" "enrich_transcribe_start" {
   function_name    = "${local.fqname}-enrich-transcribe-start"
   role             = aws_iam_role.enrich_transcribe_start.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.enrich_transcribe_start.output_path
   source_code_hash = data.archive_file.enrich_transcribe_start.output_base64sha256
@@ -131,7 +131,7 @@ resource "aws_iam_role_policy" "enrich_comprehend" {
 resource "aws_lambda_function" "enrich_comprehend" {
   function_name    = "${local.fqname}-enrich-comprehend"
   role             = aws_iam_role.enrich_comprehend.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.enrich_comprehend.output_path
   source_code_hash = data.archive_file.enrich_comprehend.output_base64sha256

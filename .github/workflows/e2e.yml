@@ -16,16 +16,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Don't leave the GITHUB_TOKEN sitting in `.git/config` after
           # checkout — subsequent steps then can't accidentally push
           # or leak it via artifacts.
           persist-credentials: false
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: ui/package-lock.json
 
@@ -33,11 +33,34 @@ jobs:
         working-directory: ui
         run: npm ci
 
+      # Always runs, secrets or not: proves the lockfile installs and the
+      # SPA type-checks + builds.
+      - name: Build ui
+        working-directory: ui
+        run: npm run build
+
+      # The Playwright suite needs a deployed stack. The reference repo
+      # has none, and fork / Dependabot PRs never receive secrets, so
+      # skip the suite (instead of failing) when they are absent.
+      - name: Check for E2E secrets
+        id: e2e
+        env:
+          TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+        run: |
+          if [ -n "$TEST_USER_EMAIL" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::E2E secrets not configured; skipping Playwright."
+          fi
+
       - name: Install Playwright browsers
+        if: steps.e2e.outputs.enabled == 'true'
         working-directory: ui
         run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Write .env.test
+        if: steps.e2e.outputs.enabled == 'true'
         working-directory: ui/e2e
         env:
           E2E_BASE_URL: ${{ secrets.E2E_BASE_URL }}
@@ -59,16 +82,18 @@ jobs:
       # Chromium runs the full suite; Firefox + WebKit run the curated
       # smoke set declared inline in playwright.config.ts.
       - name: Run Playwright (chromium)
+        if: steps.e2e.outputs.enabled == 'true'
         working-directory: ui
         run: npx playwright test --project=chromium
 
       - name: Run Playwright (firefox + webkit smoke)
+        if: steps.e2e.outputs.enabled == 'true'
         working-directory: ui
         run: npx playwright test --project=firefox --project=webkit
 
       - name: Upload Playwright report
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && steps.e2e.outputs.enabled == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report
           path: ui/playwright-report
@@ -76,7 +101,7 @@ jobs:
 
       - name: Upload trace + screenshots on failure
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-failures
           path: ui/test-results

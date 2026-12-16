@@ -46,7 +46,7 @@ resource "aws_iam_role_policy" "settings" {
 resource "aws_lambda_function" "settings" {
   function_name    = "${local.fqname}-settings"
   role             = aws_iam_role.settings.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.settings.output_path
   source_code_hash = data.archive_file.settings.output_base64sha256

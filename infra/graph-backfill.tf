@@ -66,7 +66,7 @@ resource "aws_iam_role_policy" "graph_backfill" {
 resource "aws_lambda_function" "graph_backfill" {
   function_name    = "${local.fqname}-graph-backfill"
   role             = aws_iam_role.graph_backfill.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.graph_backfill.output_path
   source_code_hash = data.archive_file.graph_backfill.output_base64sha256

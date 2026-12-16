@@ -80,7 +80,7 @@ resource "aws_iam_role_policy" "asset_profile" {
 resource "aws_lambda_function" "asset_profile" {
   function_name    = "${local.fqname}-asset-profile"
   role             = aws_iam_role.asset_profile.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.asset_profile.output_path
   source_code_hash = data.archive_file.asset_profile.output_base64sha256
@@ -178,7 +178,7 @@ resource "aws_iam_role_policy" "ks_rollup" {
 resource "aws_lambda_function" "ks_rollup" {
   function_name    = "${local.fqname}-ks-rollup"
   role             = aws_iam_role.ks_rollup.arn
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   handler          = "index.handler"
   filename         = data.archive_file.ks_rollup.output_path
   source_code_hash = data.archive_file.ks_rollup.output_base64sha256
