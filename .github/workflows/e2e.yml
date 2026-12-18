@@ -31,7 +31,7 @@ jobs:
 
       - name: Install ui deps
         working-directory: ui
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       # Always runs, secrets or not: proves the lockfile installs and the
       # SPA type-checks + builds.

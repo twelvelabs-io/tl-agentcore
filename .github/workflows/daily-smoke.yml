@@ -33,7 +33,7 @@ jobs:
 
       - name: Install ui deps
         working-directory: ui
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Install Playwright (chromium only)
         working-directory: ui
